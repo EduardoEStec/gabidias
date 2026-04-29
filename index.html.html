@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabi Dias — Studio de Body Piercing</title>
+<meta name="description" content="Gabi Dias — Studio de body piercing profissional. Piercings, joias, cursos e produtos. São Paulo.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0A080C;
+  --bg2: #0E0B12;
+  --card: #120F18;
+  --card2: #1A1524;
+  --border: #2A2040;
+  --text: #F0ECF8;
+  --text-soft: #8B8099;
+  --purple: #C2185B;
+  --purple2: #E91E8C;
+  --purple3: #F48FB1;
+  --purple-dark: #880E4F;
+  --purple-glow: rgba(194,24,91,0.25);
+  --green: #26A69A;
+  --green2: #4DB6AC;
+  --green-dark: #00695C;
+  --green-glow: rgba(38,166,154,0.2);
+  --gold: #C2185B;
+  --gold2: #4DB6AC;
+  --gradient-purple: linear-gradient(135deg, #880E4F, #C2185B, #E91E8C);
+  --gradient-green: linear-gradient(135deg, #00695C, #26A69A);
+  --gradient-mix: linear-gradient(135deg, #880E4F 0%, #C2185B 40%, #26A69A 100%);
+  --wpp: #25D366;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Jost', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: var(--purple); }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10,8,12,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.logo { text-decoration: none; display: flex; flex-direction: column; line-height: 1; }
+.logo-main { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; letter-spacing: 0.22em; background: var(--gradient-mix); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.logo-sub { font-size: 0.55rem; font-weight: 300; letter-spacing: 0.35em; text-transform: uppercase; color: var(--text-soft); margin-top: 2px; }
+.nav-links { display: flex; gap: 4px; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--text-soft); font-size: 0.72rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; transition: color 0.2s; padding: 8px 14px; border-radius: 4px; }
+.nav-links a:hover { color: var(--green); background: rgba(38,166,154,0.05); }
+.nav-right { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+.btn-nav { padding: 9px 20px; font-family: 'Jost', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: all 0.25s; border-radius: 4px; }
+.btn-nav-outline { border: 1px solid var(--border); color: var(--text-soft); }
+.btn-nav-outline:hover { border-color: var(--purple); color: var(--purple); }
+.btn-nav-green { background: var(--green); color: #000; font-weight: 700; box-shadow: 0 0 20px var(--green-glow); }
+.btn-nav-green:hover { box-shadow: 0 0 36px rgba(38,166,154,0.4); transform: translateY(-1px); }
+.hamburger { display: none; background: none; border: none; cursor: pointer; }
+.hamburger svg { width: 24px; height: 24px; stroke: var(--text); }
+
+/* HERO */
+.hero { min-height: 100vh; position: relative; display: flex; align-items: center; overflow: hidden; }
+.hero-orb1 { position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(194,24,91,0.2), transparent 70%); top: -150px; right: -100px; animation: orbFloat1 8s ease-in-out infinite; z-index: 1; }
+.hero-orb2 { position: absolute; width: 350px; height: 350px; border-radius: 50%; background: radial-gradient(circle, rgba(38,166,154,0.15), transparent 70%); bottom: -80px; left: 5%; animation: orbFloat2 11s ease-in-out infinite; z-index: 1; }
+.hero-orb3 { position: absolute; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(212,168,67,0.1), transparent 70%); top: 40%; left: 40%; animation: orbFloat3 14s ease-in-out infinite; z-index: 1; }
+
+.hero-inner { max-width: 1200px; margin: 0 auto; width: 100%; padding: 120px 32px 80px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; position: relative; z-index: 2; }
+
+.hero-tag { display: inline-flex; align-items: center; gap: 12px; background: transparent; border: none; border-bottom: 1px solid rgba(38,166,154,0.3); color: var(--text-soft); padding: 0 0 10px 0; font-size: 0.62rem; font-weight: 300; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 28px; animation: fadeUp 0.7s ease both; }
+.hero-tag::before { content: ''; width: 5px; height: 5px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; box-shadow: 0 0 8px var(--green); }
+
+.hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 7vw, 6.5rem); font-weight: 300; line-height: 0.9; letter-spacing: 0.08em; color: var(--text); animation: fadeUp 0.7s 0.1s ease both; }
+.hero h1 .purple { color: #E91E8C; display: block; text-shadow: 0 0 40px rgba(194,24,91,0.5); }
+.hero h1 .green { color: #26A69A; display: block; text-shadow: 0 0 40px rgba(38,166,154,0.4); }
+
+.hero-sub { font-size: 1rem; color: var(--text-soft); max-width: 460px; margin: 24px 0 36px; line-height: 1.8; font-weight: 300; animation: fadeUp 0.7s 0.2s ease both; }
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp 0.7s 0.3s ease both; }
+.btn-primary { background: var(--gradient-purple); color: #fff; padding: 14px 32px; border-radius: 4px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; box-shadow: 0 0 30px var(--purple-glow); display: inline-flex; align-items: center; gap: 8px; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 40px var(--purple-glow); }
+.btn-green-outline { background: transparent; color: var(--green); padding: 14px 28px; border: 1px solid rgba(38,166,154,0.4); border-radius: 4px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; }
+.btn-green-outline:hover { background: rgba(38,166,154,0.06); border-color: var(--green); box-shadow: 0 0 20px var(--green-glow); }
+
+.hero-stats { display: flex; gap: 0; margin-top: 52px; padding-top: 36px; border-top: 1px solid var(--border); animation: fadeUp 0.7s 0.4s ease both; }
+.hstat { flex: 1; padding-right: 24px; border-right: 1px solid var(--border); margin-right: 24px; }
+.hstat:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+.hstat .n { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; color: var(--purple2); line-height: 1; display: block; }
+.hstat .l { font-size: 0.7rem; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+/* Hero right */
+.hero-right { animation: fadeUp 0.7s 0.2s ease both; position: relative; }
+.hero-profile-frame { position: relative; }
+.hero-profile-img { width: 100%; aspect-ratio: 3/4; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 8rem; overflow: hidden; position: relative; }
+.hero-profile-img::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 100%, rgba(194,24,91,0.2), transparent 60%); }
+.hero-profile-img img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
+.hero-profile-corner { position: absolute; width: 20px; height: 20px; border-color: var(--green); border-style: solid; }
+.corner-tl { top: -2px; left: -2px; border-width: 2px 0 0 2px; }
+.corner-tr { top: -2px; right: -2px; border-width: 2px 2px 0 0; }
+.corner-bl { bottom: -2px; left: -2px; border-width: 0 0 2px 2px; }
+.corner-br { bottom: -2px; right: -2px; border-width: 0 2px 2px 0; }
+.hero-profile-badge { position: absolute; bottom: -16px; left: -16px; background: var(--green); color: #000; padding: 12px 20px; font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; letter-spacing: 0.06em; box-shadow: 0 0 32px var(--green-glow); }
+.hero-profile-tag { position: absolute; top: 20px; right: -10px; background: var(--card2); border: 1px solid var(--purple); color: var(--purple2); padding: 8px 16px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; box-shadow: 0 0 20px var(--purple-glow); }
+
+/* SECTION */
+.section { max-width: 1200px; margin: 0 auto; padding: 100px 32px; position: relative; z-index: 2; }
+.section-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--green); margin-bottom: 16px; }
+.section-tag::before { content: ''; width: 20px; height: 2px; background: var(--green); }
+.section-head h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 300; letter-spacing: 0.06em; color: var(--text); line-height: 1.1; font-style: italic; }
+.section-head h2 .hl { background: var(--gradient-mix); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.section-head p { color: var(--text-soft); max-width: 500px; margin-top: 14px; font-size: 0.93rem; line-height: 1.8; font-weight: 300; }
+.section-head { margin-bottom: 56px; }
+
+/* SERVIÇOS */
+.services-bg { background: var(--bg2); }
+.services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; background: var(--border); }
+.srv-card { background: var(--card); padding: 40px 32px; position: relative; overflow: hidden; transition: background 0.3s; }
+.srv-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gradient-mix); transform: scaleX(0); transform-origin: left; transition: transform 0.5s; }
+.srv-card:hover { background: var(--card2); }
+.srv-card:hover::before { transform: scaleX(1); }
+.srv-icon { font-size: 2rem; margin-bottom: 18px; display: block; }
+.srv-num { font-family: 'Cormorant Garamond', serif; font-size: 0.7rem; color: var(--purple); letter-spacing: 0.15em; margin-bottom: 12px; display: block; }
+.srv-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; letter-spacing: 0.08em; color: var(--text); margin-bottom: 10px; }
+.srv-card p { font-size: 0.85rem; color: var(--text-soft); line-height: 1.75; font-weight: 300; }
+.srv-card.featured { background: linear-gradient(135deg, #0E0B18, #1A1035); border: 1px solid rgba(194,24,91,0.3); }
+.srv-card.featured h3 { background: var(--gradient-purple); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+/* SOBRE */
+.sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.sobre-visual { position: relative; }
+.sobre-frame { position: relative; }
+.sobre-img { width: 100%; aspect-ratio: 3/4; background: var(--card); border: 1px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 8rem; position: relative; }
+.sobre-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.sobre-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,8,12,0.6) 0%, transparent 50%); }
+.sobre-deco-line { position: absolute; top: 20px; left: -20px; width: 3px; height: 60%; background: var(--gradient-mix); }
+.sobre-badge { position: absolute; bottom: -20px; right: -20px; background: var(--card2); border: 1px solid var(--purple); padding: 18px 22px; text-align: center; box-shadow: 0 0 40px var(--purple-glow); }
+.sobre-badge .n { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--purple2); line-height: 1; }
+.sobre-badge .l { font-size: 0.6rem; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.12em; margin-top: 4px; }
+.sobre-scatter { position: absolute; font-family: 'Cormorant Garamond', serif; font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; writing-mode: vertical-rl; color: var(--text-soft); opacity: 0.4; right: -28px; top: 30%; }
+.sobre-text .section-tag { color: var(--purple2); }
+.sobre-text .section-tag::before { background: var(--purple2); }
+.sobre-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 300; font-style: italic; letter-spacing: 0.04em; color: var(--text); line-height: 1.1; margin-bottom: 20px; }
+.sobre-text p { font-size: 0.9rem; color: var(--text-soft); line-height: 1.85; margin-bottom: 14px; font-weight: 300; }
+.sobre-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.sobre-pill { background: transparent; border: 1px solid var(--border); color: var(--text-soft); padding: 6px 14px; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 2px; transition: all 0.25s; }
+.sobre-pill:hover { border-color: var(--green); color: var(--green); }
+.sobre-social { display: flex; gap: 12px; margin-top: 28px; }
+.social-link { display: flex; align-items: center; gap: 8px; color: var(--text-soft); text-decoration: none; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; transition: color 0.25s; }
+.social-link:hover { color: var(--purple2); }
+
+/* CURSOS */
+.cursos-bg { background: var(--bg2); }
+.cursos-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.curso-card { background: var(--card); border: 1px solid var(--border); overflow: hidden; transition: all 0.35s; position: relative; }
+.curso-card:hover { transform: translateY(-6px); border-color: rgba(194,24,91,0.3); box-shadow: 0 16px 48px rgba(194,24,91,0.12); }
+.curso-thumb { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 4rem; position: relative; overflow: hidden; }
+.curso-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(10,8,12,0.8)); }
+.curso-card:nth-child(1) .curso-thumb { background: linear-gradient(135deg, #2D0A1A, #880E4F); }
+.curso-card:nth-child(2) .curso-thumb { background: linear-gradient(135deg, #002E2A, #00695C); }
+.curso-card:nth-child(3) .curso-thumb { background: linear-gradient(135deg, #2D0A1A, #C2185B); }
+.curso-badge { position: absolute; top: 16px; left: 16px; z-index: 2; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 4px 12px; border-radius: 2px; }
+.badge-online { background: #C2185B; color: #fff; }
+.badge-new { background: #26A69A; color: #fff; }
+.badge-hot { background: #FF4444; color: #fff; }
+.curso-info { padding: 24px 22px; }
+.curso-cat { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--purple2); margin-bottom: 8px; }
+.curso-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400; letter-spacing: 0.06em; color: var(--text); margin-bottom: 8px; line-height: 1.3; }
+.curso-card p { font-size: 0.82rem; color: var(--text-soft); line-height: 1.6; margin-bottom: 18px; font-weight: 300; }
+.curso-footer { display: flex; align-items: center; justify-content: space-between; }
+.curso-price { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--green); }
+.btn-curso { background: var(--card2); border: 1px solid var(--purple); color: var(--purple2); padding: 8px 16px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: all 0.25s; }
+.btn-curso:hover { background: var(--purple); color: #fff; }
+
+/* PRODUTOS */
+.produtos-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+.produto-card { background: var(--card); border: 1px solid var(--border); overflow: hidden; transition: all 0.3s; position: relative; }
+.produto-card:hover { border-color: rgba(38,166,154,0.3); transform: translateY(-4px); box-shadow: 0 12px 36px rgba(38,166,154,0.08); }
+.produto-img { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 3rem; background: var(--card2); position: relative; }
+.produto-tag { position: absolute; top: 12px; right: 12px; background: var(--green); color: #000; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; padding: 3px 10px; }
+.produto-info { padding: 18px 16px; }
+.produto-cat { font-size: 0.62rem; color: var(--green); font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 6px; }
+.produto-card h3 { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.produto-card p { font-size: 0.78rem; color: var(--text-soft); margin-bottom: 14px; font-weight: 300; }
+.produto-bottom { display: flex; align-items: center; justify-content: space-between; }
+.produto-price { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gold2); }
+.btn-prod { background: transparent; border: 1px solid var(--border); color: var(--text-soft); padding: 6px 14px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: all 0.25s; font-family: 'Jost', sans-serif; }
+.btn-prod:hover { border-color: var(--green); color: var(--green); }
+
+/* DEPOIMENTOS */
+.dep-bg { background: var(--bg2); }
+.dep-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.dep-card { background: var(--card); border: 1px solid var(--border); padding: 32px 26px; position: relative; overflow: hidden; transition: all 0.3s; }
+.dep-card::before { content: '"'; position: absolute; top: -10px; right: 16px; font-family: 'Cormorant Garamond', serif; font-size: 6rem; color: var(--purple); opacity: 0.06; line-height: 1; }
+.dep-card:hover { border-color: rgba(194,24,91,0.25); }
+.dep-stars { color: var(--gold); font-size: 0.8rem; letter-spacing: 3px; margin-bottom: 14px; }
+.dep-card p { font-size: 0.88rem; color: var(--text-soft); line-height: 1.8; margin-bottom: 22px; font-weight: 300; font-style: italic; }
+.dep-line { width: 28px; height: 1px; background: var(--purple); margin-bottom: 14px; }
+.dep-name { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); }
+.dep-tag { font-size: 0.7rem; color: var(--text-soft); margin-top: 2px; }
+
+/* CTA */
+.cta-section { position: relative; overflow: hidden; }
+.cta-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(10,8,12,0.95), rgba(136,14,79,0.3), rgba(10,8,12,0.95)); }
+.cta-inner { max-width: 800px; margin: 0 auto; padding: 120px 32px; text-align: center; position: relative; z-index: 1; }
+.cta-inner h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4.5vw, 3.8rem); letter-spacing: 0.03em; color: var(--text); line-height: 1.05; margin-bottom: 18px; }
+.cta-inner h2 .hl { background: var(--gradient-mix); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.cta-inner p { color: var(--text-soft); font-size: 1rem; line-height: 1.8; margin-bottom: 40px; font-weight: 300; }
+.cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-wpp { display: inline-flex; align-items: center; gap: 10px; background: var(--wpp); color: #fff; padding: 15px 32px; font-family: 'Jost', sans-serif; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; box-shadow: 0 0 28px rgba(37,211,102,0.25); }
+.btn-wpp:hover { transform: translateY(-2px); box-shadow: 0 4px 36px rgba(37,211,102,0.45); }
+.btn-inst { display: inline-flex; align-items: center; gap: 10px; background: transparent; color: var(--purple2); padding: 15px 28px; border: 1px solid rgba(194,24,91,0.4); font-family: 'Jost', sans-serif; font-size: 0.88rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; }
+.btn-inst:hover { background: rgba(194,24,91,0.08); border-color: var(--purple2); }
+
+/* FOOTER */
+footer { background: #060508; border-top: 1px solid var(--border); padding: 60px 32px 28px; }
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
+.footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300; font-style: italic; letter-spacing: 0.18em; background: var(--gradient-mix); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: block; margin-bottom: 12px; text-decoration: none; }
+.footer-brand p { font-size: 0.83rem; color: var(--text-soft); line-height: 1.8; max-width: 240px; font-weight: 300; }
+.footer-col h4 { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--purple2); margin-bottom: 18px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul a { text-decoration: none; font-size: 0.83rem; color: var(--text-soft); transition: color 0.2s; font-weight: 300; }
+.footer-col ul a:hover { color: var(--green); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-copy { font-size: 0.76rem; color: rgba(255,255,255,0.2); }
+.footer-made { font-size: 0.76rem; color: rgba(255,255,255,0.2); }
+.footer-made a { color: var(--gold); text-decoration: none; }
+
+/* WPP FLOAT */
+.wpp-float { position: fixed; bottom: 28px; right: 28px; z-index: 999; width: 56px; height: 56px; border-radius: 50%; background: var(--wpp); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.4); text-decoration: none; transition: transform 0.25s; animation: wppPulse 2.5s ease-in-out infinite; }
+.wpp-float:hover { transform: scale(1.1); }
+.wpp-float svg { width: 28px; height: 28px; fill: #fff; }
+
+
+/* PIERCING ANIMATION */
+.piercing-anim-wrap {
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeUp 0.9s 0.2s ease both;
+}
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+
+@keyframes canEnter { from { transform: translateY(-50%) translateX(200px); opacity:0; } to { transform: translateY(-50%) translateX(0); opacity:1; } }
+@keyframes introFadeOut { from { opacity:1; } to { opacity:0; pointer-events:none; } }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(0.75); } }
+@keyframes orbFloat1 { 0%,100% { transform:translate(0,0) scale(1); } 33% { transform:translate(-40px,30px) scale(1.05); } 66% { transform:translate(20px,-20px) scale(0.95); } }
+@keyframes orbFloat2 { 0%,100% { transform:translate(0,0); } 50% { transform:translate(30px,-40px); } }
+@keyframes orbFloat3 { 0%,100% { transform:translate(0,0); } 50% { transform:translate(-20px,25px); } }
+@keyframes wppPulse { 0%,100% { box-shadow:0 4px 20px rgba(37,211,102,0.4); } 50% { box-shadow:0 4px 40px rgba(37,211,102,0.7); } }
+
+.mobile-nav { display: none; position: fixed; top: 72px; left: 0; right: 0; bottom: 0; background: rgba(10,8,12,0.99); z-index: 99; padding: 40px 32px; }
+.mobile-nav.open { display: block; }
+.mobile-nav a { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; text-decoration: none; color: var(--text); padding: 14px 0; border-bottom: 1px solid var(--border); letter-spacing: 0.06em; }
+.mobile-nav a:hover { color: var(--green); }
+
+@media (max-width: 1024px) { .cursos-grid { grid-template-columns: 1fr 1fr; } .produtos-grid { grid-template-columns: 1fr 1fr; } .footer-top { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; } .hero-right { display: none; } .sobre-grid { grid-template-columns: 1fr; } .services-grid { grid-template-columns: 1fr 1fr; } .dep-grid { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .nav-links, .nav-right { display: none; } .hamburger { display: block; } .section { padding: 70px 24px; } .services-grid { grid-template-columns: 1fr; } .cursos-grid { grid-template-columns: 1fr; } .produtos-grid { grid-template-columns: 1fr 1fr; } .footer-top { grid-template-columns: 1fr; gap: 28px; } .nav-inner { padding: 0 20px; } .hero-inner { padding: 100px 20px 70px; } }
+@media (max-width: 480px) { .produtos-grid { grid-template-columns: 1fr; } .hstat { border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 14px; padding-right: 0; margin-right: 0; } }
+</style>
+</head>
+<body>
+
+<a href="https://wa.me/5511999990000" target="_blank" class="wpp-float">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-main">Gabi Dias</span>
+      <span class="logo-sub">Studio Body Piercing</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#cursos">Cursos</a></li>
+      <li><a href="#produtos">Produtos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="#cursos" class="btn-nav btn-nav-outline">Ver Cursos</a>
+      <a href="https://wa.me/5511999990000" target="_blank" class="btn-nav btn-nav-green">Agendar</a>
+    </div>
+    <button class="hamburger" onclick="toggleMobile()">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#servicos" onclick="closeMobile()">Serviços</a>
+  <a href="#sobre" onclick="closeMobile()">Sobre</a>
+  <a href="#cursos" onclick="closeMobile()">Cursos</a>
+  <a href="#produtos" onclick="closeMobile()">Produtos</a>
+  <a href="#contato" onclick="closeMobile()">Contato</a>
+</div>
+
+
+
+
+<section class="hero">
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-orb3"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">São Paulo · Studio Profissional</div>
+      <h1>
+        <span class="purple">Body</span>
+        <em style="font-style:italic;font-weight:300;color:var(--text-soft);font-size:0.65em;letter-spacing:0.15em;display:block;">Piercing Studio</em>
+        <span class="green">Arte</span>
+      </h1>
+      <p class="hero-sub">Piercing profissional com técnica, segurança e estética. Aqui cada procedimento é uma obra de arte no seu corpo.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/5511999990000" target="_blank" class="btn-primary">💉 Agendar Piercing</a>
+        <a href="#cursos" class="btn-green-outline">Ver Cursos →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><span class="n">5k+</span><span class="l">Piercings</span></div>
+        <div class="hstat"><span class="n">8+</span><span class="l">Anos</span></div>
+        <div class="hstat"><span class="n">★ 5.0</span><span class="l">Avaliação</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="piercing-anim-wrap">
+        <svg id="piercingAnim" viewBox="0 0 420 520" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:420px;">
+          <defs>
+            <radialGradient id="glowRose" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#E91E8C" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#E91E8C" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="glowTeal" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#26A69A" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#26A69A" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="needleGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E8E0F0"/>
+              <stop offset="50%" stop-color="#C0B8CC"/>
+              <stop offset="100%" stop-color="#8A8095"/>
+            </linearGradient>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F48FB1"/>
+              <stop offset="50%" stop-color="#E91E8C"/>
+              <stop offset="100%" stop-color="#880E4F"/>
+            </linearGradient>
+            <linearGradient id="ringGrad2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4DB6AC"/>
+              <stop offset="50%" stop-color="#26A69A"/>
+              <stop offset="100%" stop-color="#00695C"/>
+            </linearGradient>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="6" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Background glow orbs -->
+          <ellipse cx="210" cy="260" rx="180" ry="200" fill="url(#glowRose)" opacity="0.6">
+            <animate attributeName="rx" values="180;200;180" dur="5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.6;0.8;0.6" dur="5s" repeatCount="indefinite"/>
+          </ellipse>
+          <ellipse cx="210" cy="260" rx="120" ry="140" fill="url(#glowTeal)" opacity="0.5">
+            <animate attributeName="ry" values="140;160;140" dur="7s" repeatCount="indefinite"/>
+          </ellipse>
+
+          <!-- Ear silhouette -->
+          <g id="earGroup" transform="translate(210,260)">
+            <animateTransform attributeName="transform" type="translate" values="210,265;210,255;210,265" dur="6s" repeatCount="indefinite"/>
+
+            <!-- Ear outer shape -->
+            <path d="M-60,-140 C-90,-140 -110,-100 -110,-50 C-110,20 -90,80 -70,120 C-55,150 -30,165 0,165 C30,165 50,145 55,115 C60,85 45,60 30,40 C15,20 10,-5 20,-30 C35,-65 30,-110 0,-130 Z"
+              fill="#1A1525" stroke="rgba(194,24,91,0.2)" stroke-width="1.5"/>
+
+            <!-- Inner ear detail -->
+            <path d="M-30,-100 C-55,-100 -72,-68 -72,-30 C-72,20 -58,65 -45,95 C-35,118 -15,128 5,125"
+              fill="none" stroke="rgba(194,24,91,0.15)" stroke-width="2"/>
+
+            <!-- Earlobe -->
+            <ellipse cx="20" cy="145" rx="30" ry="22" fill="#1A1525" stroke="rgba(194,24,91,0.15)" stroke-width="1"/>
+
+            <!-- ── HELIX RING (top) ── -->
+            <g transform="translate(-30,-115)" filter="url(#softGlow)">
+              <animateTransform attributeName="transform" type="rotate" values="-2,-30,-115;2,-30,-115;-2,-30,-115" dur="4s" repeatCount="indefinite"/>
+              <!-- Ring -->
+              <circle cx="0" cy="0" r="14" fill="none" stroke="url(#ringGrad)" stroke-width="3.5" opacity="0.95"/>
+              <!-- Ball -->
+              <circle cx="14" cy="0" r="4" fill="#E91E8C" filter="url(#glow)" opacity="0.95"/>
+              <circle cx="14" cy="0" r="2" fill="#F8BBD9"/>
+              <!-- Glow -->
+              <circle cx="0" cy="0" r="18" fill="none" stroke="#E91E8C" stroke-width="0.5" opacity="0.3"/>
+            </g>
+
+            <!-- ── CONCH RING (middle) ── -->
+            <g transform="translate(-45,0)">
+              <animateTransform attributeName="transform" type="translate" values="-45,0;-42,2;-45,0" dur="5s" repeatCount="indefinite"/>
+              <circle cx="0" cy="0" r="17" fill="none" stroke="url(#ringGrad2)" stroke-width="3" opacity="0.9"/>
+              <circle cx="0" cy="-17" r="5" fill="#26A69A" filter="url(#glow)"/>
+              <circle cx="0" cy="-17" r="2.5" fill="#B2DFDB"/>
+              <circle cx="0" cy="0" r="22" fill="none" stroke="#26A69A" stroke-width="0.5" opacity="0.25"/>
+            </g>
+
+            <!-- ── TRAGUS STUD ── -->
+            <g transform="translate(10,55)">
+              <circle cx="0" cy="0" r="8" fill="#E91E8C" filter="url(#glow)" opacity="0.9"/>
+              <circle cx="0" cy="0" r="5" fill="#F48FB1"/>
+              <circle cx="-2" cy="-2" r="2" fill="rgba(255,255,255,0.5)"/>
+            </g>
+
+            <!-- ── NEEDLE animation ── -->
+            <g id="needle" transform="translate(80,-80)">
+              <animateTransform attributeName="transform" type="translate"
+                values="80,-80;-120,-80;-120,-80;-120,-80;80,-80"
+                dur="4s" begin="1s" repeatCount="indefinite"/>
+              <!-- Needle shaft -->
+              <rect x="0" y="-1.5" width="190" height="3" rx="1.5" fill="url(#needleGrad)"/>
+              <!-- Needle tip -->
+              <polygon points="190,-3 200,0 190,3" fill="#E8E0F0"/>
+              <!-- Needle hub -->
+              <rect x="-20" y="-5" width="25" height="10" rx="3" fill="#2A2535"/>
+              <!-- Needle glow on entry -->
+              <ellipse cx="185" cy="0" rx="12" ry="4" fill="#E91E8C" opacity="0">
+                <animate attributeName="opacity" values="0;0;0.6;0.6;0" dur="4s" begin="1s" repeatCount="indefinite"/>
+              </ellipse>
+            </g>
+
+            <!-- ── FLOATING SPARKLES ── -->
+            <g opacity="0.7">
+              <!-- Sparkle 1 -->
+              <g transform="translate(-80,-130)">
+                <animate attributeName="opacity" values="0;1;0" dur="2s" begin="0.3s" repeatCount="indefinite"/>
+                <line x1="-5" y1="0" x2="5" y2="0" stroke="#E91E8C" stroke-width="1.5"/>
+                <line x1="0" y1="-5" x2="0" y2="5" stroke="#E91E8C" stroke-width="1.5"/>
+                <line x1="-3" y1="-3" x2="3" y2="3" stroke="#E91E8C" stroke-width="1"/>
+                <line x1="3" y1="-3" x2="-3" y2="3" stroke="#E91E8C" stroke-width="1"/>
+              </g>
+              <!-- Sparkle 2 -->
+              <g transform="translate(60,-60)">
+                <animate attributeName="opacity" values="0;1;0" dur="2.5s" begin="1s" repeatCount="indefinite"/>
+                <line x1="-4" y1="0" x2="4" y2="0" stroke="#26A69A" stroke-width="1.5"/>
+                <line x1="0" y1="-4" x2="0" y2="4" stroke="#26A69A" stroke-width="1.5"/>
+              </g>
+              <!-- Sparkle 3 -->
+              <g transform="translate(-20,140)">
+                <animate attributeName="opacity" values="0;1;0" dur="3s" begin="0.8s" repeatCount="indefinite"/>
+                <line x1="-4" y1="0" x2="4" y2="0" stroke="#F48FB1" stroke-width="1.5"/>
+                <line x1="0" y1="-4" x2="0" y2="4" stroke="#F48FB1" stroke-width="1.5"/>
+                <line x1="-2" y1="-2" x2="2" y2="2" stroke="#F48FB1" stroke-width="1"/>
+                <line x1="2" y1="-2" x2="-2" y2="2" stroke="#F48FB1" stroke-width="1"/>
+              </g>
+            </g>
+
+            <!-- ── ORBITING RING ── -->
+            <g>
+              <animateTransform attributeName="transform" type="rotate" values="0,0,0;360,0,0" dur="12s" repeatCount="indefinite"/>
+              <circle cx="0" cy="-175" r="10" fill="none" stroke="url(#ringGrad)" stroke-width="2.5" opacity="0.6"/>
+              <circle cx="0" cy="-175" r="6" fill="none" stroke="#E91E8C" stroke-width="1" opacity="0.4"/>
+            </g>
+            <g>
+              <animateTransform attributeName="transform" type="rotate" values="180,0,0;540,0,0" dur="18s" repeatCount="indefinite"/>
+              <circle cx="0" cy="-175" r="8" fill="none" stroke="url(#ringGrad2)" stroke-width="2" opacity="0.5"/>
+            </g>
+          </g>
+
+          <!-- Corner decorations -->
+          <line x1="20" y1="20" x2="60" y2="20" stroke="rgba(194,24,91,0.3)" stroke-width="1"/>
+          <line x1="20" y1="20" x2="20" y2="60" stroke="rgba(194,24,91,0.3)" stroke-width="1"/>
+          <line x1="400" y1="20" x2="360" y2="20" stroke="rgba(38,166,154,0.3)" stroke-width="1"/>
+          <line x1="400" y1="20" x2="400" y2="60" stroke="rgba(38,166,154,0.3)" stroke-width="1"/>
+          <line x1="20" y1="500" x2="60" y2="500" stroke="rgba(38,166,154,0.3)" stroke-width="1"/>
+          <line x1="20" y1="500" x2="20" y2="460" stroke="rgba(38,166,154,0.3)" stroke-width="1"/>
+          <line x1="400" y1="500" x2="360" y2="500" stroke="rgba(194,24,91,0.3)" stroke-width="1"/>
+          <line x1="400" y1="500" x2="400" y2="460" stroke="rgba(194,24,91,0.3)" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services-bg" id="servicos">
+  <div class="section">
+    <div class="section-head reveal">
+      <p class="section-tag">O que fazemos</p>
+      <h2>Nossos <span class="hl">Serviços</span></h2>
+      <p>Procedimentos realizados com materiais certificados, técnica impecável e total segurança.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="srv-card featured"><span class="srv-num">01</span><span class="srv-icon">💉</span><h3>Piercing Corporal</h3><p>Orelha, nariz, sobrancelha, umbigo, lábio e muito mais. Técnica precisa com agulha estéril e joias de titânio ou aço cirúrgico.</p></div>
+      <div class="srv-card"><span class="srv-num">02</span><span class="srv-icon">💎</span><h3>Troca de Joia</h3><p>Troca segura de joias com orientação profissional. Trabalho com joias implant grade, ouro e prata de qualidade.</p></div>
+      <div class="srv-card"><span class="srv-num">03</span><span class="srv-icon">👂</span><h3>Curação & Acompanhamento</h3><p>Orientação completa para curação, produtos recomendados e acompanhamento durante todo o processo de cicatrização.</p></div>
+      <div class="srv-card"><span class="srv-num">04</span><span class="srv-icon">✨</span><h3>Alongamento</h3><p>Procedimento de alargamento progressivo com técnica profissional e materiais de alta qualidade para sua segurança.</p></div>
+      <div class="srv-card"><span class="srv-num">05</span><span class="srv-icon">🎓</span><h3>Cursos Profissionais</h3><p>Formação completa em body piercing para quem quer se tornar um profissional da área. Teórico e prático.</p></div>
+      <div class="srv-card"><span class="srv-num">06</span><span class="srv-icon">🛍️</span><h3>Venda de Produtos</h3><p>Joias premium, kits de curação, agulhas e acessórios para profissionais e entusiastas. Produtos certificados.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sobre">
+  <div class="sobre-grid">
+    <div class="sobre-visual reveal">
+      <div class="sobre-frame">
+        <div class="sobre-deco-line"></div>
+        <div class="sobre-img">
+          <img src="data:image/png;base64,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" alt="Gabi Dias">
+        </div>
+        <div class="sobre-badge"><span class="n">8+</span><span class="l">Anos de experiência</span></div>
+        <span class="sobre-scatter">GABI DIAS · STUDIO</span>
+      </div>
+    </div>
+    <div class="sobre-text reveal">
+      <p class="section-tag">Sobre mim</p>
+      <h2>Gabi Dias —<br>Piercer & Educadora</h2>
+      <p>Com mais de 8 anos no mundo do body piercing, Gabi Dias construiu sua carreira sobre dois pilares: técnica impecável e paixão pela arte corporal.</p>
+      <p>Além de atender no seu studio em São Paulo, Gabi forma novos profissionais através dos seus cursos, já tendo capacitado mais de 300 alunos em todo o Brasil.</p>
+      <p>Especialista em joias implant grade e técnicas avançadas de piercing industrial e dermal, Gabi é referência na cena underground brasileira.</p>
+      <div class="sobre-tags">
+        <span class="sobre-pill">Piercing Corporal</span>
+        <span class="sobre-pill">Joias Implant Grade</span>
+        <span class="sobre-pill">Dermal</span>
+        <span class="sobre-pill">Industrial</span>
+        <span class="sobre-pill">Educadora</span>
+        <span class="sobre-pill">APP Certificada</span>
+      </div>
+      <div class="sobre-social">
+        <a href="#" class="social-link">📷 @gabidiaspiercing</a>
+        <a href="#" class="social-link">🎵 TikTok</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cursos-bg" id="cursos">
+  <div class="section">
+    <div class="section-head reveal">
+      <p class="section-tag">Formação profissional</p>
+      <h2>Cursos da <span class="hl">Gabi Dias</span></h2>
+      <p>Do zero ao profissional. Aprenda body piercing com quem vive essa arte há mais de 8 anos.</p>
+    </div>
+    <div class="cursos-grid reveal">
+      <div class="curso-card">
+        <div class="curso-thumb"><span class="curso-badge badge-new">Novo</span>💉</div>
+        <div class="curso-info">
+          <p class="curso-cat">Online · 40h</p>
+          <h3>Formação Completa em Body Piercing</h3>
+          <p>Do básico ao avançado. Biossegurança, anatomia, técnicas e gestão de studio. Certificado incluso.</p>
+          <div class="curso-footer"><span class="curso-price">R$ 897</span><a href="https://wa.me/5511999990000" target="_blank" class="btn-curso">Matricular</a></div>
+        </div>
+      </div>
+      <div class="curso-card">
+        <div class="curso-thumb"><span class="curso-badge badge-hot">Presencial</span>👁️</div>
+        <div class="curso-info">
+          <p class="curso-cat">Presencial · São Paulo</p>
+          <h3>Workshop de Dermal & Implants</h3>
+          <p>Técnicas avançadas de dermal anchor e microdermal. Para piercers com experiência básica.</p>
+          <div class="curso-footer"><span class="curso-price">R$ 490</span><a href="https://wa.me/5511999990000" target="_blank" class="btn-curso">Matricular</a></div>
+        </div>
+      </div>
+      <div class="curso-card">
+        <div class="curso-thumb"><span class="curso-badge badge-online">Online</span>📚</div>
+        <div class="curso-info">
+          <p class="curso-cat">Online · 15h</p>
+          <h3>Biossegurança para Piercers</h3>
+          <p>Normas de biossegurança, esterilização e equipamentos. Essencial para qualquer profissional.</p>
+          <div class="curso-footer"><span class="curso-price">R$ 197</span><a href="https://wa.me/5511999990000" target="_blank" class="btn-curso">Matricular</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="produtos">
+  <div class="section-head reveal">
+    <p class="section-tag">Loja</p>
+    <h2>Produtos <span class="hl">Selecionados</span></h2>
+    <p>Joias premium, kits e acessórios para piercers profissionais e clientes exigentes.</p>
+  </div>
+  <div class="produtos-grid reveal">
+    <div class="produto-card"><div class="produto-img"><span class="produto-tag">Top</span>💎</div><div class="produto-info"><p class="produto-cat">Joia Implant Grade</p><h3>Labret Titânio G23</h3><p>Titânio grau cirúrgico anodizado. Diversas cores.</p><div class="produto-bottom"><span class="produto-price">R$ 45</span><button class="btn-prod" onclick="window.open('https://wa.me/5511999990000','_blank')">Comprar</button></div></div></div>
+    <div class="produto-card"><div class="produto-img">🌿</div><div class="produto-info"><p class="produto-cat">Curação</p><h3>Kit Curação Completo</h3><p>Spray salino, compressa e guia de cuidados.</p><div class="produto-bottom"><span class="produto-price">R$ 38</span><button class="btn-prod" onclick="window.open('https://wa.me/5511999990000','_blank')">Comprar</button></div></div></div>
+    <div class="produto-card"><div class="produto-img"><span class="produto-tag">Pro</span>🔧</div><div class="produto-info"><p class="produto-cat">Profissional</p><h3>Kit Agulhas Estéreis</h3><p>Pacote com 20 agulhas de precisão. Uso único.</p><div class="produto-bottom"><span class="produto-price">R$ 65</span><button class="btn-prod" onclick="window.open('https://wa.me/5511999990000','_blank')">Comprar</button></div></div></div>
+    <div class="produto-card"><div class="produto-img">✨</div><div class="produto-info"><p class="produto-cat">Joia Premium</p><h3>Argola Ouro 18k</h3><p>Argola clicker em ouro 18k com zircônias.</p><div class="produto-bottom"><span class="produto-price">R$ 180</span><button class="btn-prod" onclick="window.open('https://wa.me/5511999990000','_blank')">Comprar</button></div></div></div>
+  </div>
+</section>
+
+<section class="dep-bg">
+  <div class="section">
+    <div class="section-head reveal">
+      <p class="section-tag">O que dizem</p>
+      <h2>Quem passou pelo <span class="hl">Studio</span></h2>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card reveal"><p class="dep-stars">★★★★★</p><p>"A Gabi é incrível! Fiz meu industrial com ela e foi super tranquilo. Ambiente limpo, material de qualidade. Recomendo demais!"</p><div class="dep-line"></div><p class="dep-name">Letícia Moura</p><p class="dep-tag">Cliente · Industrial</p></div>
+      <div class="dep-card reveal"><p class="dep-stars">★★★★★</p><p>"Fiz o curso de formação online e foi transformador. A Gabi ensina com muita didática. Já estou atendendo meus primeiros clientes!"</p><div class="dep-line"></div><p class="dep-name">Thiago Ramos</p><p class="dep-tag">Aluno · Formação Completa</p></div>
+      <div class="dep-card reveal"><p class="dep-stars">★★★★★</p><p>"Comprei as joias de titânio e a qualidade é outra. Meu piercing curou super bem. Studio profissional de verdade!"</p><div class="dep-line"></div><p class="dep-name">Mariana Fonseca</p><p class="dep-tag">Cliente & Compradora</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contato">
+  <div class="cta-overlay"></div>
+  <div class="cta-inner">
+    <h2>Pronto para a sua <span class="hl">próxima arte?</span></h2>
+    <p>Agende seu piercing, matricule-se em um curso ou compre produtos pelo WhatsApp.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/5511999990000" target="_blank" class="btn-wpp">💬 Chamar no WhatsApp</a>
+      <a href="https://instagram.com/gabidiaspiercing" target="_blank" class="btn-inst">📷 Ver no Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">Gabi Dias</a>
+        <p>Studio de body piercing profissional em São Paulo. Piercing, joias, cursos e produtos para quem leva a arte corporal a sério.</p>
+      </div>
+      <div class="footer-col"><h4>Serviços</h4><ul><li><a href="#">Piercing Corporal</a></li><li><a href="#">Troca de Joia</a></li><li><a href="#">Alongamento</a></li><li><a href="#">Dermal</a></li></ul></div>
+      <div class="footer-col"><h4>Cursos</h4><ul><li><a href="#">Formação Completa</a></li><li><a href="#">Workshop Dermal</a></li><li><a href="#">Biossegurança</a></li></ul></div>
+      <div class="footer-col"><h4>Contato</h4><ul><li><a href="#">WhatsApp</a></li><li><a href="#">Instagram</a></li><li><a href="#">São Paulo, SP</a></li><li><a href="#">Seg–Sáb 10h–19h</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Gabi Dias Studio Body Piercing — São Paulo, SP</p>
+      <p class="footer-made">Desenvolvido por <a href="#">ES Tecnologia</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+
+
+function toggleMobile() { document.getElementById('mobileNav').classList.toggle('open'); }
+function closeMobile() { document.getElementById('mobileNav').classList.remove('open'); }
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+}, { threshold: 0.07 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+window.addEventListener('load', () => {
+  document.querySelectorAll('.reveal').forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible'); });
+});
+</script>
+</body>
+</html>
